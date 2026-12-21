@@ -11,12 +11,10 @@ Notebook: `notebooks/01_eda.ipynb`
 
 ## Data notes
 
-- `TotalCharges` has 11 missing values: new customers with `tenure = 0` who haven't been billed yet. All have `Churn = No`. To handle in cleaning (fill with 0 or drop).
-- `TotalCharges` is highly correlated with `tenure` (0.83), so it adds little new information.
+- `TotalCharges` has 11 missing values: new customers with `tenure = 0` who haven't been billed yet. All have `Churn = No`.
 - `gender` and `PhoneService` show almost no relation to churn.
 
 ## Caveats
 
-- Contract type gives the largest gap (month-to-month 42.7% vs two-year 2.8%), but it is partly structural: longer contracts limit when a customer can leave.
 - Fiber optic, electronic check, and missing add-ons (security, tech support) overlap, so their separate effects can't be told apart with these tables.
-- These are associations, not causes. The patterns were found by searching this data, so they still need to be checked on held-out data.
+- These are associations, not causes. The patterns were found by searching this data and have not been tested on separate data.
